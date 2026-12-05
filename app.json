@@ -1,24 +1,33 @@
 {
   "expo": {
     "name": "Ginni",
-    "slug": "Ginni",
+    "slug": "ginni",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
+    "icon": "./assets/icon.png",
     "ios": {
       "supportsTablet": true
     },
     "android": {
+      "package": "com.rj1g.ginni",
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
-        "foregroundImage": "./assets/android-icon-foreground.png",
-        "backgroundImage": "./assets/android-icon-background.png",
-        "monochromeImage": "./assets/android-icon-monochrome.png"
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#7C4DFF"
       }
     },
-    "web": {
-      "favicon": "./assets/favicon.png"
-    }
+    "plugins": [
+      [
+        "expo-media-library",
+        {
+          "photosPermission": "Ginni needs access to save your artwork.",
+          "savePhotosPermission": "Ginni needs permission to save your artwork to Photos.",
+          "isAccessMediaLocationEnabled": false
+        }
+      ],
+      "expo-status-bar",
+      "expo-sharing",
+      "expo-audio"
+    ]
   }
 }
