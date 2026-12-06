@@ -4,11 +4,11 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { theme } from '../theme/colors';
 import { typography } from '../theme/typography';
 
-export default function AppHeader({ title, onBack, right }) {
+export default function AppHeader({ title, onBack, right, wide }) {
   const insets = useSafeAreaInsets();
   return (
     <View style={[styles.wrap, { paddingTop: insets.top + 8 }]}>
-      <View style={styles.side}>
+      <View style={[styles.side, wide && { width: 104 }]}>
         {onBack ? (
           <Pressable onPress={onBack} style={styles.backBtn} accessibilityLabel="Back">
             <Text style={styles.backText}>←</Text>
@@ -16,7 +16,7 @@ export default function AppHeader({ title, onBack, right }) {
         ) : null}
       </View>
       <Text style={styles.title} numberOfLines={1}>{title}</Text>
-      <View style={[styles.side, { alignItems: 'flex-end' }]}>{right}</View>
+      <View style={[styles.side, { alignItems: 'flex-end' }, wide && { width: 104 }]}>{right}</View>
     </View>
   );
 }

@@ -4,6 +4,8 @@
 import { C, E, R, P, S, arc, star, ring, hatch, crescent, heartPts, T, flat } from './shapeKit';
 import * as A from './templatesMoreA';
 import * as B from './templatesMoreB';
+import * as LA from './templatesLearnA';
+import * as LB from './templatesLearnB';
 
 // ---------- 1. ANIMALS ----------
 const animals = [
@@ -371,6 +373,12 @@ export const templates = [
   ...withCat('space', [...space, ...B.space]),
   ...withCat('shapes', [...shapes, ...B.shapes]),
   ...withCat('unicorns', B.unicorns),
+  ...withCat('family', LA.family),
+  ...withCat('historical', LA.historical),
+  ...withCat('gods', LA.gods),
+  ...withCat('natural', LB.natural),
+  ...withCat('freedom', LB.freedom),
+  ...withCat('military', LB.military),
 ];
 
 const byId = {};

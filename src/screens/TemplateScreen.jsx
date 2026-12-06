@@ -27,6 +27,7 @@ export default function TemplateScreen({ navigation, route }) {
           <PictureCard
             width={cardW}
             title={item.name}
+            subtitle={item.hi}
             bg="#fff"
             accent={cat ? cat.color : theme.purple}
             onPress={() => navigation.navigate('Drawing', { templateId: item.id })}

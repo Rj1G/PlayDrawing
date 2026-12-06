@@ -15,7 +15,8 @@ APK banane ke liye: `eas build -p android --profile preview`
 
 ## Features
 - Home: mascot, preview strip, Start Drawing (random picture), Free Draw, Coloring Books, Gallery, Achievements, Settings
-- 13 categories, **190 original pictures** (12 categories x 15 + 10 Unicorns & Magic), simple shapes aur thick outlines. Numbers 0-9 bhi hain.
+- 19 categories, **250 original pictures**: 12 x 15 + Unicorns (10) + 6 Learning categories x 10 (My Family, Historical Places, Gods, Natural Things, Freedom Fighters, Army/Navy/Air Force). Numbers 0-9 bhi hain.
+- **Learn mode**: learning pictures me naam (English + Hindi), ek line ka fact, sahi reference colours aur colour chips. Studio me 💡 dabao.
 - Drawing studio: Pencil, Brush, Crayon, Marker, Rainbow, Eraser, Fill, Undo/Redo, Clear/Reset (confirm), Save, Share
 - Size (2-40) + Opacity sliders, 26 colors + custom HSV color picker
 - **Real region fill**: har template ki har shape ek alag region hai (exact hit-test); background bhi fill hota hai
@@ -36,7 +37,7 @@ APK banane ke liye: `eas build -p android --profile preview`
 10. Share  11. App restart ke baad gallery  12. Alag screen sizes par layout
 
 ## Tested so far
-- Automated (Node): 190 templates / 13 categories (har ek render + visually check), region hit-test, outline generation, stroke paths, eraser hit-test, undo/redo reducer, color math: PASS
+- Automated (Node): 250 templates / 19 categories (har ek render + visually check), region hit-test, outline generation, stroke paths, eraser hit-test, undo/redo reducer, color math: PASS
 - Syntax check of all files: PASS
 - **Device / Expo Go testing: abhi nahi hui** — phone par test karke bugs batao.
 

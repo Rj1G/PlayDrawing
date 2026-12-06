@@ -25,13 +25,13 @@ export default function CategoryScreen({ navigation }) {
             <PictureCard
               width={cardW}
               title={item.name}
-              subtitle={`${list.length} pictures`}
+              subtitle={`${list.length} pictures${item.learn ? ' • Learn' : ''}`}
               bg={item.bg}
               accent={item.color}
               badge={item.emoji}
               onPress={() => navigation.navigate('Template', { categoryId: item.id })}
             >
-              <TemplateThumb template={list[0]} size={cardW - 22} colored />
+              <TemplateThumb template={list[0]} size={cardW - 22} colored={!item.learn} guide={!!item.learn} />
             </PictureCard>
           );
         }}

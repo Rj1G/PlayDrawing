@@ -1,6 +1,6 @@
 import React, { useRef, useMemo, useImperativeHandle, forwardRef, useState, useEffect, memo } from 'react';
 import { View, PanResponder, StyleSheet } from 'react-native';
-import Svg, { Rect, Polygon, Path, G } from 'react-native-svg';
+import Svg, { Rect, Polygon, Path, G, Text as SvgText } from 'react-native-svg';
 import { captureRef } from 'react-native-view-shot';
 import { VB, clamp, strokeParts, strokeNear, uid } from '../utils/drawingUtils';
 import { hitRegion } from '../utils/geometry';
@@ -56,6 +56,11 @@ const OutlineLayer = memo(function OutlineLayer({ render }) {
       {render.linesD ? (
         <Path d={render.linesD} fill="none" stroke="#222222" strokeWidth={4} strokeLinecap="round" strokeLinejoin="round" />
       ) : null}
+      {render.labels.map((l, i) => (
+        <SvgText key={i} x={l.x} y={l.y} fontSize={l.s} fontWeight="bold" fill="#222222" textAnchor="middle">
+          {l.t}
+        </SvgText>
+      ))}
     </G>
   );
 });

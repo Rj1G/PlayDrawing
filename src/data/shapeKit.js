@@ -124,3 +124,59 @@ export const thick = (pts, w) => {
   }
   return out.flat();
 };
+
+// ---------- Learning templates: colors + names ----------
+export const COL = {
+  sk: '#F1C27D', bk: '#212121', wh: '#FFFFFF', rd: '#E53935', or: '#FB8C00', yl: '#FDD835', gr: '#43A047', lg: '#9CCC65',
+  dg: '#1B5E20', bl: '#1E88E5', lb: '#4FC3F7', db: '#0D47A1', pu: '#8E24AA', pk: '#F48FB1', gy: '#9E9E9E', sv: '#C0C0C0',
+  gd: '#FFC107', br: '#795548', saf: '#FF9933', ing: '#138808', nv: '#000080', sky: '#B3E5FC', cr: '#FFF3E0', sa: '#E6C27A',
+  ol: '#6B8E23', kh: '#C2B280', st: '#D7A86E', mb: '#F5F0E6',
+};
+
+// k(color, ...shapes): shapes ko ek rang de deta hai (reference colors)
+export const k = (c, ...s) => s.flat().map((x) => ({ ...x, c }));
+
+// Insaan ka chehra (cartoon). o = {skin, hair, long, bun, pig, mustache, beard, glasses, bindi, bald}
+export const face = (cx, cy, r, o = {}) => {
+  const s = o.skin || COL.sk;
+  const h = o.hair || COL.bk;
+  const out = [];
+  if (o.long) out.push(...k(h, E(cx, cy + r * 0.3, r * 1.12, r * 1.12)));
+  if (o.bun) out.push(...k(h, C(cx, cy - r * 1.05, r * 0.38)));
+  if (o.pig) out.push(...k(h, C(cx - r * 1.05, cy + r * 0.1, r * 0.3), C(cx + r * 1.05, cy + r * 0.1, r * 0.3)));
+  out.push(...k(s, C(cx, cy, r)));
+  if (!o.bald && !o.baby) out.push(...k(h, E(cx, cy - r * 0.62, r * 0.98, r * 0.44)));
+  if (o.beard) out.push(...k(o.beard, E(cx, cy + r * 0.62, r * 0.7, r * 0.38)));
+  if (o.glasses) out.push(...k('#B3E5FC', C(cx - r * 0.38, cy - r * 0.05, r * 0.27), C(cx + r * 0.38, cy - r * 0.05, r * 0.27)));
+  out.push(...k(COL.bk, C(cx - r * 0.36, cy - r * 0.05, r * 0.1), C(cx + r * 0.36, cy - r * 0.05, r * 0.1)));
+  if (o.mustache) out.push(...k(o.mustache === true ? h : o.mustache, E(cx, cy + r * 0.3, r * 0.42, r * 0.1)));
+  out.push(...k('#E57373', E(cx, cy + r * 0.52, r * 0.26, r * 0.11)));
+  out.push(...k('#F8BBD0', C(cx - r * 0.62, cy + r * 0.3, r * 0.13), C(cx + r * 0.62, cy + r * 0.3, r * 0.13)));
+  if (o.bindi) out.push(...k(COL.rd, C(cx, cy - r * 0.38, r * 0.07)));
+  return out;
+};
+
+// Chehra + kandhe/kapde
+export const person = (cx, cy, r, o = {}) => [
+  ...(o.back || []),
+  ...k(o.shirt || COL.bl, R(cx - r * 1.3, cy + r * 0.95, r * 2.6, r * 1.7, r * 0.5)),
+  ...k(o.skin || COL.sk, R(cx - r * 0.25, cy + r * 0.8, r * 0.5, r * 0.4, r * 0.15)),
+  ...face(cx, cy, r, o),
+];
+
+// Naam ka pill (neeche) + label text
+export const pill = (x, y, text, w) => {
+  const ww = w || Math.max(70, text.length * 9 + 24);
+  return { shape: { ...R(x - ww / 2, y - 11, ww, 22, 11), c: '#FFFFFF' }, label: { x, y: y + 5, t: text, s: 14 } };
+};
+
+// Learning template: naam + Hindi naam + fact + reference colors
+export const LT = (id, name, hi, fact, shapes, lines = '', extraLabels = []) => {
+  const w = Math.max(130, name.length * 12 + 36);
+  return {
+    id, name, hi, fact, learn: true,
+    shapes: [...shapes, { ...R(200 - w / 2, 364, w, 30, 15), c: '#FFFFFF' }],
+    lines,
+    labels: [{ x: 200, y: 386, t: name, s: 18 }, ...extraLabels],
+  };
+};

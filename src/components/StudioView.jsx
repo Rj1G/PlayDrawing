@@ -9,6 +9,7 @@ import ColorPickerModal from './ColorPickerModal';
 import Slider from './Slider';
 import PrimaryButton from './PrimaryButton';
 import Celebration from './Celebration';
+import LearnModal from './LearnModal';
 import useDrawingDoc from '../hooks/useDrawingDoc';
 import { useSettings } from '../context/SettingsContext';
 import { PALETTE } from '../data/colors';
@@ -45,6 +46,7 @@ export default function StudioView({ navigation, templateId = null, drawingId = 
   const [busy, setBusy] = useState(false);
   const [toast, setToast] = useState('');
   const [unlocked, setUnlocked] = useState(null);
+  const [learnOpen, setLearnOpen] = useState(false);
 
   const canvasRef = useRef(null);
   const draftActive = useRef(false);
@@ -179,10 +181,18 @@ export default function StudioView({ navigation, templateId = null, drawingId = 
       <AppHeader
         title={template ? template.name : 'Free Draw'}
         onBack={() => navigation.goBack()}
+        wide
         right={
-          <Pressable onPress={() => setSaveOpen(true)} style={styles.headBtn} accessibilityLabel="Save">
-            <Text style={{ fontSize: 22 }}>💾</Text>
-          </Pressable>
+          <View style={{ flexDirection: 'row', gap: 8 }}>
+            {template ? (
+              <Pressable onPress={() => setLearnOpen(true)} style={styles.headBtn} accessibilityLabel="Learn">
+                <Text style={{ fontSize: 22 }}>💡</Text>
+              </Pressable>
+            ) : null}
+            <Pressable onPress={() => setSaveOpen(true)} style={styles.headBtn} accessibilityLabel="Save">
+              <Text style={{ fontSize: 22 }}>💾</Text>
+            </Pressable>
+          </View>
         }
       />
       <View style={styles.canvasWrap}>
@@ -240,7 +250,7 @@ export default function StudioView({ navigation, templateId = null, drawingId = 
         <View style={{ marginTop: 10 }}>
           <ColorPalette colors={PALETTE} selected={color} onSelect={setColor} onCustom={() => setPickerOpen(true)} />
         </View>
-        {template ? <Text style={styles.hint}>Tip: 💧 Fill se kisi bhi hisse par tap karo. 🧽 Eraser se rang ya line hatao.</Text> : null}
+        {template ? <Text style={styles.hint}>Tip: 💧 Fill se kisi bhi hisse par tap karo. 💡 dabao to sahi rang aur jaankari dikhegi.</Text> : null}
       </ScrollView>
 
       {toast ? (
@@ -269,6 +279,7 @@ export default function StudioView({ navigation, templateId = null, drawingId = 
         </View>
       </Modal>
 
+      <LearnModal visible={learnOpen} template={template} onClose={() => setLearnOpen(false)} onPickColor={(c) => { setColor(c); setTool('fill'); setLearnOpen(false); }} />
       <Celebration achievements={unlocked} onDone={() => setUnlocked(null)} />
     </View>
   );

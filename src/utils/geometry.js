@@ -168,7 +168,7 @@ export function getRender(template) {
     }
     emit(run, false);
   });
-  const out = { id: template.id, fills, outline: d, linesD: template.lines || '', polys, boxes, count: polys.length };
+  const out = { id: template.id, fills, outline: d, linesD: template.lines || '', labels: template.labels || [], polys, boxes, count: polys.length };
   renderCache.set(template.id, out);
   return out;
 }

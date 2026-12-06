@@ -1,4 +1,10 @@
 export const categories = [
+  { id: 'family', name: 'My Family', emoji: '🏠', color: '#EC407A', bg: '#FCE4EC', learn: true },
+  { id: 'historical', name: 'Historical Places', emoji: '🕌', color: '#EF6C00', bg: '#FFF3E0', learn: true },
+  { id: 'gods', name: 'Gods', emoji: '🙏', color: '#FF8F00', bg: '#FFF8E1', learn: true },
+  { id: 'natural', name: 'Natural Things', emoji: '🌄', color: '#2E7D32', bg: '#E8F5E9', learn: true },
+  { id: 'freedom', name: 'Freedom Fighters', emoji: '🇮🇳', color: '#F57C00', bg: '#FFF3E0', learn: true },
+  { id: 'military', name: 'Army, Navy & Air Force', emoji: '⚓', color: '#455A64', bg: '#ECEFF1', learn: true },
   { id: 'animals', name: 'Animals', emoji: '🐶', color: '#FF9F43', bg: '#FFF1E0' },
   { id: 'birds', name: 'Birds', emoji: '🐦', color: '#3FA9F5', bg: '#E3F3FF' },
   { id: 'flowers', name: 'Flowers', emoji: '🌸', color: '#FF6FB5', bg: '#FFE6F2' },
