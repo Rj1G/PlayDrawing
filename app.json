@@ -6,9 +6,7 @@
     "orientation": "portrait",
     "userInterfaceStyle": "light",
     "icon": "./assets/icon.png",
-    "ios": {
-      "supportsTablet": true
-    },
+    "ios": { "supportsTablet": true },
     "android": {
       "package": "com.rj1g.ginni",
       "adaptiveIcon": {
@@ -24,10 +22,7 @@
           "savePhotosPermission": "Ginni needs permission to save your artwork to Photos.",
           "isAccessMediaLocationEnabled": false
         }
-      ],
-      "expo-status-bar",
-      "expo-sharing",
-      "expo-audio"
+      ]
     ]
   }
 }

@@ -20,6 +20,7 @@ export default function TemplateScreen({ navigation, route }) {
         data={list}
         keyExtractor={(t) => t.id}
         numColumns={2}
+        initialNumToRender={6}
         columnWrapperStyle={{ gap: 16 }}
         contentContainerStyle={{ padding: 16, gap: 16 }}
         renderItem={({ item }) => (

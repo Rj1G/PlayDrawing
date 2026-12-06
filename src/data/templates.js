@@ -1,93 +1,9 @@
 // 60 original coloring templates. Har template simple shapes (circle/ellipse/rect/polygon/spline) se bana hai,
 // isliye har region ka hit-test exact hota hai (Fill Bucket asli region-fill karta hai).
 // Canvas: 400 x 400. Shapes ka order = upar-neeche (baad wali shape upar).
-const C = (x, y, r) => ({ t: 'c', x, y, r });
-const E = (x, y, rx, ry, a = 0) => ({ t: 'e', x, y, rx, ry, a });
-const R = (x, y, w, h, rr = 0, a = 0) => ({ t: 'r', x, y, w, h, rr, a });
-const P = (...pts) => ({ t: 'p', pts: pts.flat() });
-const S = (...pts) => ({ t: 's', pts: pts.flat() });
-
-const arc = (cx, cy, r, a0, a1, step = 6) => {
-  const pts = [];
-  const n = Math.max(2, Math.ceil(Math.abs(a1 - a0) / step));
-  for (let i = 0; i <= n; i++) {
-    const a = ((a0 + ((a1 - a0) * i) / n) * Math.PI) / 180;
-    pts.push(cx + r * Math.cos(a), cy + r * Math.sin(a));
-  }
-  return pts;
-};
-const star = (cx, cy, ro, ri, n = 5) => {
-  const pts = [];
-  for (let i = 0; i < n * 2; i++) {
-    const r = i % 2 ? ri : ro;
-    const a = ((-90 + (i * 180) / n) * Math.PI) / 180;
-    pts.push(cx + r * Math.cos(a), cy + r * Math.sin(a));
-  }
-  return pts;
-};
-const ring = (cx, cy, n, dist, rx, ry) =>
-  Array.from({ length: n }, (_, i) => {
-    const a = (i * 360) / n;
-    const r = (a * Math.PI) / 180;
-    return E(cx + dist * Math.cos(r), cy + dist * Math.sin(r), rx, ry, a);
-  });
-const hatch = (cx, cy, rx, ry, ang, gap) => {
-  const a = (ang * Math.PI) / 180;
-  const dx = Math.cos(a), dy = Math.sin(a), nx = -dy, ny = dx;
-  const A = (dx / rx) ** 2 + (dy / ry) ** 2;
-  let d = '';
-  for (let k = -Math.max(rx, ry); k <= Math.max(rx, ry); k += gap) {
-    const B = 2 * k * ((nx * dx) / rx ** 2 + (ny * dy) / ry ** 2);
-    const Cc = k * k * ((nx / rx) ** 2 + (ny / ry) ** 2) - 1;
-    const disc = B * B - 4 * A * Cc;
-    if (disc <= 0) continue;
-    const t1 = (-B - Math.sqrt(disc)) / (2 * A);
-    const t2 = (-B + Math.sqrt(disc)) / (2 * A);
-    const p = (t) => `${(cx + k * nx + t * dx).toFixed(1)} ${(cy + k * ny + t * dy).toFixed(1)}`;
-    d += `M${p(t1)}L${p(t2)}`;
-  }
-  return d;
-};
-const crescent = (cx, cy, r, ix, iy, ir) => {
-  const N = 120;
-  const outer = [];
-  const inner = [];
-  for (let i = 0; i < N; i++) {
-    const a = (i / N) * Math.PI * 2;
-    outer.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]);
-    inner.push([ix + ir * Math.cos(a), iy + ir * Math.sin(a)]);
-  }
-  const keepO = outer.map(([x, y]) => Math.hypot(x - ix, y - iy) > ir);
-  const keepI = inner.map(([x, y]) => Math.hypot(x - cx, y - cy) < r);
-  const arcOf = (pts, keep) => {
-    let s = 0;
-    for (let i = 0; i < N; i++) if (keep[i] && !keep[(i - 1 + N) % N]) { s = i; break; }
-    const out = [];
-    for (let k = 0; k < N; k++) { const i = (s + k) % N; if (keep[i]) out.push(pts[i]); else if (out.length) break; }
-    return out;
-  };
-  const o = arcOf(outer, keepO);
-  let n = arcOf(inner, keepI);
-  const end = o[o.length - 1];
-  const dFirst = Math.hypot(n[0][0] - end[0], n[0][1] - end[1]);
-  const dLast = Math.hypot(n[n.length - 1][0] - end[0], n[n.length - 1][1] - end[1]);
-  if (dLast < dFirst) n = n.reverse();
-  return [...o, ...n].flat();
-};
-
-const heartPts = (cx, cy, k) => {
-  const pts = [];
-  for (let i = 0; i < 72; i++) {
-    const t = (i / 72) * Math.PI * 2;
-    const x = 16 * Math.sin(t) ** 3;
-    const y = 13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t);
-    pts.push(cx + x * k, cy - y * k);
-  }
-  return pts;
-};
-
-const T = (id, name, shapes, lines = '') => ({ id, name, shapes, lines });
-const flat = (...a) => a.flat();
+import { C, E, R, P, S, arc, star, ring, hatch, crescent, heartPts, T, flat } from './shapeKit';
+import * as A from './templatesMoreA';
+import * as B from './templatesMoreB';
 
 // ---------- 1. ANIMALS ----------
 const animals = [
@@ -442,18 +358,19 @@ const shapes = [
 const withCat = (cat, list) => list.map((t) => ({ ...t, category: cat }));
 
 export const templates = [
-  ...withCat('animals', animals),
-  ...withCat('birds', birds),
-  ...withCat('flowers', flowers),
-  ...withCat('fruits', fruits),
-  ...withCat('vegetables', vegetables),
-  ...withCat('vehicles', vehicles),
-  ...withCat('dinosaurs', dinosaurs),
-  ...withCat('sea', sea),
-  ...withCat('cartoons', cartoons),
-  ...withCat('nature', nature),
-  ...withCat('space', space),
-  ...withCat('shapes', shapes),
+  ...withCat('animals', [...animals, ...A.animals]),
+  ...withCat('birds', [...birds, ...A.birds]),
+  ...withCat('flowers', [...flowers, ...A.flowers]),
+  ...withCat('fruits', [...fruits, ...A.fruits]),
+  ...withCat('vegetables', [...vegetables, ...A.vegetables]),
+  ...withCat('vehicles', [...vehicles, ...A.vehicles]),
+  ...withCat('dinosaurs', [...dinosaurs, ...B.dinosaurs]),
+  ...withCat('sea', [...sea, ...B.sea]),
+  ...withCat('cartoons', [...cartoons, ...B.cartoons]),
+  ...withCat('nature', [...nature, ...B.nature]),
+  ...withCat('space', [...space, ...B.space]),
+  ...withCat('shapes', [...shapes, ...B.shapes]),
+  ...withCat('unicorns', B.unicorns),
 ];
 
 const byId = {};

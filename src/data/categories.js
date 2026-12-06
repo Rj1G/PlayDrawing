@@ -10,6 +10,7 @@ export const categories = [
   { id: 'cartoons', name: 'Cartoon Friends', emoji: '🤖', color: '#AB47BC', bg: '#F5E6F8' },
   { id: 'nature', name: 'Nature', emoji: '🌳', color: '#8BC34A', bg: '#F1F8E4' },
   { id: 'space', name: 'Space', emoji: '🚀', color: '#5C6BC0', bg: '#E8EAF6' },
+  { id: 'unicorns', name: 'Unicorns & Magic', emoji: '🦄', color: '#E040FB', bg: '#FBE7FF' },
   { id: 'shapes', name: 'Shapes & Numbers', emoji: '⭐', color: '#FFB300', bg: '#FFF6D9' },
 ];
 
