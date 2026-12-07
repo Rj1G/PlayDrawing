@@ -18,6 +18,7 @@ APK banane ke liye: `eas build -p android --profile preview`
 - 19 categories, **250 original pictures**: 12 x 15 + Unicorns (10) + 6 Learning categories x 10 (My Family, Historical Places, Gods, Natural Things, Freedom Fighters, Army/Navy/Air Force). Numbers 0-9 bhi hain.
 - **Learn mode**: learning pictures me naam (English + Hindi), ek line ka fact, sahi reference colours aur colour chips. Studio me 💡 dabao.
 - Drawing studio: Pencil, Brush, Crayon, Marker, Rainbow, Eraser, Fill, Undo/Redo, Clear/Reset (confirm), Save, Share
+- **Tool cursor**: rang bharte waqt ungli ke saath pencil/brush/crayon/marker/eraser ka icon aur brush-size ring dikhta hai (saved image me nahi aata)
 - Size (2-40) + Opacity sliders, 26 colors + custom HSV color picker
 - **Real region fill**: har template ki har shape ek alag region hai (exact hit-test); background bhi fill hota hai
 - Outlines hamesha upar rehti hain (hidden lines occlusion se hataye jaate hain)

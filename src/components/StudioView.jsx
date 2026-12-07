@@ -292,7 +292,7 @@ const styles = StyleSheet.create({
   msg: { ...typography.body, color: theme.text, textAlign: 'center', marginTop: 8 },
   headBtn: { width: 44, height: 44, borderRadius: 22, backgroundColor: 'rgba(255,255,255,0.25)', alignItems: 'center', justifyContent: 'center' },
   canvasWrap: { alignItems: 'center', marginTop: 10 },
-  canvasBorder: { borderRadius: 20, overflow: 'hidden', borderWidth: 0, elevation: 4, shadowColor: theme.shadow, shadowOpacity: 0.25, shadowRadius: 8, shadowOffset: { width: 0, height: 4 } },
+  canvasBorder: { borderRadius: 20, overflow: 'visible', borderWidth: 0, elevation: 4, shadowColor: theme.shadow, shadowOpacity: 0.25, shadowRadius: 8, shadowOffset: { width: 0, height: 4 } },
   sliderRow: { flexDirection: 'row', alignItems: 'center', marginTop: 10, gap: 10 },
   sliderLabel: { width: 58, fontWeight: '800', color: theme.text },
   preview: { width: 40, height: 40, borderRadius: 20, backgroundColor: '#fff', alignItems: 'center', justifyContent: 'center', borderWidth: 2, borderColor: '#E4DCF7' },
